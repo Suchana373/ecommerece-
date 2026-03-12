@@ -1,0 +1,22 @@
+ <tr>
+                        <!-- Serial Number -->
+
+                        <!-- Order info only on first product row -->
+                        <?php if ($index === 0) : ?> <td><?= $sn++; ?></td>
+
+                            <td><?= 'ORD-' . $orderId ?></td>
+                            <!-- <td><?= $orderData['status'] ?></td>
+                            <td><?= $orderData['payment_method'] ?></td> -->
+                            <td><?= $orderData['total_amount'] ?></td>
+                        <?php endif; ?>
+                            <!-- Empty cells for order info -->
+                            <!-- <td><?= $product['product_name'] ?></td>
+                            <td><?= $product['quantity'] ?></td> -->
+
+                           <?php if ($index === 0) : ?>
+
+                            <td><?= $orderData['status'] ?></td>
+                            <td><?= $orderData['payment_method'] ?></td>
+                            <td><?= $orderData['total_amount'] ?></td>
+                        <?php endif; ?>
+                    </tr>
