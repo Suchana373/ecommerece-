@@ -1,3 +1,4 @@
+
 <?php
 
 include_once './core/utility.php';
@@ -7,6 +8,54 @@ session_start();
 $db = new DB('localhost', 'root', '', 'shops');
 $db->connect();
 
+// 1. Initialize cURL
+$ch = curl_init();
+
+// URL for multiple posts
+curl_setopt($ch, CURLOPT_URL, "https://jsonplaceholder.typicode.com/posts");
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+$response = curl_exec($ch);
+
+
+if(curl_errno($ch)){
+    echo 'cURL error: ' . curl_error($ch);
+} else {
+    $posts = json_decode($response, true); // array of posts
+    foreach($posts as $post){
+        // dd($post);
+
+      echo "title:". $post['title'] ."<br>";
+    //   echo "description".$post['body']."<br>";
+    }
+}
+
+$data =['name'=>'suchana', 'age'=>'20'];
+$jsondata= json_encode($data);
+print_r( json_decode($jsondata));
+
+  $count = count($posts);
+//   dd($posts);
+    echo '<br>Total posts: ' . $count;
+
+
+   
+
+// if (isset($posts['data']) && is_array($posts['data'])){
+//     $count= count($posts['data']);
+//     echo 'data' . $count;   
+// }
+
+
+die();
+
+
+
+
+
+
+
+// phpinfo();
 // function RedirectLoginUserToHomePage()
 // {
 //     $user = $_SESSION['user'] ?? null;
@@ -18,7 +67,32 @@ $db->connect();
 //         } else {
 //             header('location: /home');
 //         }
-//     }
+//     
+
+    // If this point is reached, user is buyer or super admin
+    // The page/function can continue
+
+function OnlySuperAdminCanAccess()
+{
+  
+
+    $user = $_SESSION['user'] ?? null;
+
+    if (!$user) {
+        // Not logged in
+        header('Location: /login');
+        exit;
+    }
+
+    if ($user['role'] !== 'super_admin') {
+        // Logged in but not super admin
+        header('Location: /dashboard'); // Redirect to normal dashboard
+        exit;
+    }
+
+    // If this point is reached, user is super admin
+    // The function can continue
+}
 
 
 function RedirectLoginUserToHomePage()
@@ -186,6 +260,21 @@ if ($uri === '/home') {
 }elseif ($uri === '/superadmin') {
     include './views/superadmin/superadmin.php';
     
+}elseif ($uri ==='/pay') {
+    include './views/payment/pay.php';
+
+}elseif ($uri === '/pay-khalti') {
+    include './controller/payment/khalti.php';
+
+}elseif ($uri === '/pay-esewa') {
+    include './controller/payment/esewa.php';
+
+}elseif ($uri === '/search') {
+    include './controller/search.php';
+
+}elseif ($uri === '/admin_login') {
+    include './views/admin/admin_login.php';
+
 }else {
     include './views/404.php';
 }

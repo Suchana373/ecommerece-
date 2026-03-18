@@ -28,6 +28,7 @@ $user = $_SESSION['user'] ?? []; ?>
                 <?php } ?>
                 <li><a href="/product">Product</a></li>
                 <li><a href="/MyOrder">MyOrder</a></li>
+                
               
 
             </ul>

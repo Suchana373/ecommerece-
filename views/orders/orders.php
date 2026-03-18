@@ -1,4 +1,8 @@
-  <?php  include './views/admin/superadmin_dashboard.php';?>
+  <?php  include './views/admin/superadmin_dashboard.php';
+    // OnlySuperAdminCanAccess();
+  ?>
+
+
 <?php
 $user_id = $_SESSION['user']['id'] ?? null;
 $loggedInUserId = $user_id;

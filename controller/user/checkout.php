@@ -22,6 +22,17 @@ if (!empty($errors)) {
 $products = $_POST['products'] ?? [];
 $user_id = $_SESSION['user']['id'] ?? null;
 $product_id = $_POST['product_id'] ?? null;
+// $payment_method = $_POST['payment_method'];
+// if ($payment_method == 'online') {
+
+//     // store checkout data temporarily
+//     $_SESSION['checkout_data'] = $_POST;
+
+//     // redirect to payment page
+//     header("Location: /pay");
+//     exit;
+// }
+
 // dd($postData);
 
 

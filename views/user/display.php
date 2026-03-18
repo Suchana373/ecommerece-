@@ -116,8 +116,6 @@ $resultRelated = $stmtRelated->get_result();
     </div>
 </div>
 
-<h2 style="margin-top:30px;">Related Products</h2>
-
-
-
+<div>
+    
 </div>

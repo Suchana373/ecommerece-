@@ -104,7 +104,7 @@ $price = 0;
                     <td><?= $index + 1 ?></td>
                     <td><?= $row['product_name'] ?></td>
 
-                    
+
                     <td>
                         <form action="/cart_update" method="POST" style="display:flex; gap:5px; align-items:center;">
                             <input type="hidden" name="cart_id" value="<?= $row['cart_id'] ?>">
@@ -113,7 +113,7 @@ $price = 0;
                             <button type="submit">Update</button>
                         </form>
                     </td>
-                  
+
                     <!-- <?= $row['quantity'] ?></td>
                      -->
                     <td>Rs <?= $row['price'] ?></td>
@@ -178,8 +178,10 @@ $price = 0;
                 <label for="payment">Payment Method</label>
                 <select name="payment_method" name="payment_method" id="payment" required>
                     <option value="">-- Select Payment --</option>
+                    <option value="">-- Select Payment --</option>
                     <option value="cash" <?= (isset($data['payment_method']) && $data['payment_method'] == 'cash') ? 'selected' : '' ?>>Cash</option>
-                    <option value="online" <?= (isset($data['payment_method']) && $data['payment_method'] == 'online') ? 'selected' : '' ?>>Online Payment</option>
+                    <option value="esewa" <?= (isset($data['payment_method']) && $data['payment_method'] == 'esewa') ? 'selected' : '' ?>>eSewa</option>
+                    <option value="khalti" <?= (isset($data['payment_method']) && $data['payment_method'] == 'khalti') ? 'selected' : '' ?>>Khalti</option>
                 </select>
 
                 <?php if (isset($errors['payment_method'])) { ?>
@@ -201,10 +203,6 @@ $price = 0;
                 <?php if (isset($errors['address'])) { ?>
                     <p style="color :red"><?= $errors['address'] ?></p>
                 <?php } ?>
-
-
-
-
 
                 <br>
                 <div class="button">

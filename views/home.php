@@ -21,6 +21,8 @@ $user = $_SESSION['user'] ?? [];
     <div class="content">
         <img src="https://media.wired.com/photos/5c9040ee4950d24718d6da99/3:2/w_2560%2Cc_limit/shoppingcart-1066110386.jpg" class="hero-img">
         <div class="text-overlay">
+
+        
             <h1>Let Exchange.</h1>
             <p>Stay informed. Build better content.</p>
             <form action="./about" method="GET">
@@ -67,6 +69,6 @@ $user = $_SESSION['user'] ?? [];
         </div>
     <?php } ?>
 </div>
-</div>
+
 
 <?php include('./views/partials/footer.php') ?>

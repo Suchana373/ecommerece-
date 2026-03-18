@@ -896,3 +896,17 @@ a {
     filter: brightness(0) invert(1);
 
 }
+.charts-wrapper{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.chart-box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    width:420px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
