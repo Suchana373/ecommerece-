@@ -18,6 +18,8 @@
                 <p>Get in touch with us.</p>
             </div>
         </div>
+
+        
         <div class="footer-bottom">
             <p>&copy; <?= date('Y') ?> ShopName. All rights reserved.</p>
         </div>
